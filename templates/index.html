@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Loan Prediction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 flex justify-center items-center min-h-screen p-4">
+    <div class="bg-white shadow-lg rounded-xl p-8 w-full max-w-3xl">
+      <h1 class="text-3xl font-bold text-gray-800 mb-6 text-center">
+        Loan Prediction System
+      </h1>
+
+      <form
+        id="loanForm"
+        class="grid grid-cols-1 md:grid-cols-2 gap-6"
+        method="POST"
+        action="{{ url_for('predict') }}"
+      >
+        <!-- No of Dependents -->
+        <div>
+          <label class="block text-gray-700 font-semibold"
+            >No of Dependents</label
+          >
+          <input
+            type="number"
+            name="no_of_dependents"
+            min="0"
+            max="5"
+            class="w-full mt-2 p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            required
+            value="{{ request.form.get('no_of_dependents', '') }}"
+          />
+        </div>
+
+        <!-- Education -->
+        <div>
+          <label class="block text-gray-700 font-semibold">Education</label>
+          <select
+            name="education"
+            class="w-full mt-2 p-3 border rounded-lg focus:ring-2 focus:ring-blue-500"
+            required
+          >
+            <option value="0" {% if request.form.get('education') == '0' %}selected{% endif %}>Graduated</option>
+            <option value="1" {% if request.form.get('education') == '1' %}selected{% endif %}>Not Graduated</option>
+          </select>
+        </div>
+
+        <!-- Self Employed -->
+        <div>
+          <label class="block text-gray-700 font-semibold">Self Employed</label>
+          <select
+            name="self_employed"
+            class="w-full mt-2 p-3 border rounded-lg focus:ring-2 focus:ring-blue-500"
+            required
+          >
+            <option value="0" {% if request.form.get('self_employed') == '0' %}selected{% endif %}>No</option>
+            <option value="1" {% if request.form.get('self_employed') == '1' %}selected{% endif %}>Yes</option>
+          </select>
+        </div>
+
+        <!-- Annual Income -->
+        <div>
+          <label class="block text-gray-700 font-semibold">Annual Income</label>
+          <input
+            type="number"
+            name="income_annum"
+            class="w-full mt-2 p-3 border rounded-lg focus:ring-2 focus:ring-blue-500"
+            required
+            value="{{ request.form.get('income_annum', '') }}"
+          />
+        </div>
+
+        <!-- Loan Amount -->
+        <div>
+          <label class="block text-gray-700 font-semibold">Loan Amount</label>
+          <input
+            type="number"
+            name="loan_amount"
+            class="w-full mt-2 p-3 border rounded-lg focus:ring-2 focus:ring-blue-500"
+            required
+            value="{{ request.form.get('loan_amount', '') }}"
+          />
+        </div>
+
+        <!-- Loan Term -->
+        <div>
+          <label class="block text-gray-700 font-semibold"
+            >Loan Term (in months)</label
+          >
+          <input
+            type="number"
+            name="loan_term"
+            class="w-full mt-2 p-3 border rounded-lg focus:ring-2 focus:ring-blue-500"
+            required
+            value="{{ request.form.get('loan_term', '') }}"
+          />
+        </div>
+
+        <!-- CIBIL Score -->
+        <div>
+          <label class="block text-gray-700 font-semibold">CIBIL Score</label>
+          <input
+            type="number"
+            name="cibil_score"
+            min="0"
+            max="1000"
+            class="w-full mt-2 p-3 border rounded-lg focus:ring-2 focus:ring-blue-500"
+            required
+            value="{{ request.form.get('cibil_score', '') }}"
+          />
+        </div>
+
+        <!-- Assets -->
+        <div>
+          <label class="block text-gray-700 font-semibold">Assets</label>
+          <input
+            type="number"
+            name="assets"
+            class="w-full mt-2 p-3 border rounded-lg focus:ring-2 focus:ring-blue-500"
+            required
+            value="{{ request.form.get('assets', '') }}"
+          />
+        </div>
+
+        <!-- Submit Button spanning full width -->
+        <div class="md:col-span-2 text-center mt-6">
+          <button
+            type="submit"
+            class="bg-blue-600 text-white px-6 py-3 rounded-lg text-lg font-semibold hover:bg-blue-700 transition"
+          >
+            Predict Loan Status
+          </button>
+        </div>
+      </form>
+
+      {% if prediction %}
+      <div
+        class="mt-8 text-center text-xl font-semibold
+          {% if prediction == 'Loan Approved' %}
+            text-green-600
+          {% elif prediction == 'Loan Denied' %}
+            text-red-600
+          {% else %}
+            text-yellow-600
+          {% endif %}
+        "
+      >
+        {{ prediction }}
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>
